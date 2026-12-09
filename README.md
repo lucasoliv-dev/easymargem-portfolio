@@ -38,6 +38,14 @@ na mão, e uma promoção errada vira prejuízo.
 
 **Stack:** Python, FastAPI, PostgreSQL, Docker, GitHub Actions, HTML/CSS/JavaScript.
 
+**Onde roda:** API em contêiner Docker na Render, PostgreSQL gerenciado no Supabase, e-mail
+transacional pelo Resend e conferências agendadas no GitHub Actions.
+
+**Organização do código:** o núcleo (promoções do Mercado Livre, cálculo de margem, decisão e
+envio) não depende do painel nem do agendador. A regra de decisão é uma só: a conferência, o
+raio-x do painel e o envio usam a mesma função, então o que o painel mostra é o que o sistema
+faz. O contexto de cada conta (regras, faixas e escolhas do vendedor) é carregado num lugar só.
+
 ## Decisões de segurança
 
 - Senhas com Argon2 e política mínima validada no servidor.
@@ -54,6 +62,9 @@ na mão, e uma promoção errada vira prejuízo.
 - Mais de 300 testes automatizados (Python e JavaScript) rodando a cada PR.
 - Toda mudança vai por Pull Request; cada merge na `master` faz deploy automático.
 - Testes usam dados sintéticos e clientes simulados, sem loja, rede nem credenciais.
+- Refatorações grandes também passam por comparação visual: o painel novo e o que está em
+  produção rodam lado a lado com os mesmos dados simulados, e cada tela é comparada (texto e
+  estilo de cada elemento) no computador e no celular.
 
 ## Amostras de código
 
